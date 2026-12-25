@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Утечка IPv6 через VPN: как проверить и исправить</title>
+<meta name="description" content="Почему VPN без поддержки IPv6 может пропускать часть трафика напрямую, как это проверить и какие есть способы закрыть утечку.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dmitriyfod.github.io/ipv6-prosto/ipv6-i-vpn">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Утечка IPv6 через VPN: как проверить и исправить">
+<meta property="og:description" content="Почему VPN без поддержки IPv6 может пропускать часть трафика напрямую, как это проверить и какие есть способы закрыть утечку.">
+<meta property="og:url" content="https://dmitriyfod.github.io/ipv6-prosto/ipv6-i-vpn">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "IPv6 и VPN: почему сайт может увидеть ваш настоящий адрес", "description": "Почему VPN без поддержки IPv6 может пропускать часть трафика напрямую, как это проверить и какие есть способы закрыть утечку.", "inLanguage": "ru", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": "https://dmitriyfod.github.io/ipv6-prosto/ipv6-i-vpn", "author": {"@type": "Organization", "name": "Mamba VPN"}, "publisher": {"@type": "Organization", "name": "Mamba VPN"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Если у провайдера нет IPv6, можно не беспокоиться?", "acceptedAnswer": {"@type": "Answer", "text": "Дома да. Но в мобильной сети или в гостинице он может появиться, поэтому проверьте и там."}}, {"@type": "Question", "name": "Виден ли по IPv6 конкретный человек?", "acceptedAnswer": {"@type": "Answer", "text": "Сайт видит адрес, а не имя. Однако первая половина адреса указывает на ваше подключение так же, как обычный IP."}}]}]}</script>
+</head>
+<body class="paper">
+<a class="skip" href="#m">К содержанию</a>
+<header class="site"><a class="brand" href="./">IPv6 просто</a><p class="tag">Новые адреса интернета: зачем они, есть ли у вас и что проверить</p><nav class="menu" aria-label="Разделы"><a href="./">Главная</a><a href="./est-li-u-menya">Проверка</a><a href="./otklyuchat-li">Отключать ли</a><a href="./ipv6-i-vpn" aria-current=page>IPv6 и VPN</a><a href="./bezopasnost">Безопасность</a></nav></header>
+<main id="m"><div class="hero"><div class="ht"><h1>IPv6 и VPN: почему сайт может увидеть ваш настоящий адрес</h1><p class="meta">Обновлено 25 декабря 2026</p></div></div><div class="grid"><article><div class="answer"><b>Коротко</b><p>Если VPN обрабатывает только IPv4, а у вас есть IPv6, то сайты с поддержкой IPv6 могут открываться мимо туннеля. Проверьте это до того, как полагаться на VPN.</p></div>
+<h2 id="r1">Как возникает</h2>
+<ol><li>Клиент направляет в туннель адреса IPv4.</li><li>Для IPv6 правила нет.</li><li>Браузер видит у сайта оба адреса и часто выбирает IPv6.</li><li>Соединение уходит через вашего провайдера.</li></ol>
+<h2 id="r2">Проверка</h2>
+<ol><li>Без VPN откройте <code>test-ipv6.com</code> и запишите IPv6-адрес. Его нет, значит, утекать нечему.</li><li>Включите VPN и обновите страницу.</li><li>Сравните результат с таблицей.</li></ol>
+<div class="tw" tabindex="0"><table><thead><tr><th scope="col">С включённым VPN</th><th scope="col">Вывод</th></tr></thead><tbody><tr><td>IPv6-адреса нет</td><td>клиент его блокирует, всё в порядке</td></tr><tr><td>IPv6 другой, не ваш</td><td>клиент ведёт его через туннель, всё в порядке</td></tr><tr><td>IPv6 прежний</td><td>утечка</td></tr></tbody></table></div>
+<p>Остальные проверки, адрес IPv4 и DNS, собраны <a href="https://vpn-zhurnal.com/proverit-rabotu-vpn/">в общей инструкции</a>.</p>
+<h2 id="r3">Как закрыть</h2>
+<ul><li>Включите в клиенте поддержку или блокировку IPv6.</li><li>В WireGuard добавьте <code>::/0</code> в строку AllowedIPs.</li><li>Обновите клиент: в старых версиях о новом протоколе забывали чаще.</li><li>Крайняя мера: выключите IPv6 в роутере или на адаптере.</li></ul>
+<h2 id="r4">Частые вопросы</h2><div class="faq"><details><summary>Если у провайдера нет IPv6, можно не беспокоиться?</summary><p>Дома да. Но в мобильной сети или в гостинице он может появиться, поэтому проверьте и там.</p></details><details><summary>Виден ли по IPv6 конкретный человек?</summary><p>Сайт видит адрес, а не имя. Однако первая половина адреса указывает на ваше подключение так же, как обычный IP.</p></details></div></article><nav class="toc" aria-label="Содержание"><b>На странице</b><a href="#r1">Как возникает</a><a href="#r2">Проверка</a><a href="#r3">Как закрыть</a><a href="#r4">Частые вопросы</a></nav></div><section class="more"><h2>Читайте дальше</h2><div class="cards"><a href="./est-li-u-menya"><b>Проверка</b><span>Как за минуту узнать, есть ли у вас IPv6: сайт проверки, команды Windows и macOS, что означают адреса fe80, fd и 2a02.</span></a><a href="./otklyuchat-li"><b>Отключать ли</b><span>Помогает ли отключение IPv6 от медленных сайтов, почему Microsoft не советует выключать его полностью и что сделать вместо этого.</span></a><a href="./bezopasnost"><b>Безопасность</b><span>Правда ли, что с IPv6 все устройства открыты интернету, зачем нужен файрвол роутера, что такое временные адреса и как проверить порты.</span></a></div></section></main>
+<footer class="site-foot"><p>Сайт ведёт команда проекта Mamba VPN. «VPN Журнал», куда ведут некоторые ссылки, тоже наш проект.</p><p>Материалы справочные. Названия пунктов меню зависят от версии системы и устройства.</p></footer>
+</body>
+</html>
